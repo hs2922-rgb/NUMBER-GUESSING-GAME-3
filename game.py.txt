@@ -1,0 +1,64 @@
+import random
+
+def instructions():
+    print("\nInstructions:")
+    print("The computer will pick a number between 1 and 100.")
+    print("Your task is to guess it.")
+    print("After each guess, you'll get a hint: 'Too High' or 'Too Low'.")
+    print("Try to guess it in as few attempts as possible!\n")
+
+def game():
+    number = random.randint(1, 100)
+    attempts = 0   
+    
+    while True:
+        try:
+            guess = int(input("Enter your guess (1-100): "))
+            attempts += 1  
+
+            if guess < 1 or guess > 100:
+                print("Please enter a number between 1 and 100.")
+                continue
+
+            if guess < number:
+                print("Too Low! Try again.")
+            elif guess > number:
+                print("Too High! Try again.")
+            else:
+                print("Correct! The number was", number)
+                print("You guessed it in", attempts, "attempts.\n")
+                return attempts   
+        except ValueError:
+            print("Invalid input! Please enter a valid number.")
+
+def main():
+    high_score = None 
+    
+    while True:
+        
+        print("\nNumber Guessing Game Menu")
+        print("1. Instructions")
+        print("2. Start Game")
+        print("3. Exit")
+
+        choice = input("Choose an option (1-3): ")
+
+        if choice == "1":
+            instructions()
+        elif choice == "2":
+            attempts = game()  
+
+           
+            if high_score is None or attempts < high_score:
+                high_score = attempts
+                print("New High Score!", high_score)
+            else:
+                print("Your best score is still", high_score)
+
+        elif choice == "3":
+            print("\nThanks for playing! Goodbye!")
+            break
+        else:
+            print("Invalid choice! Please enter 1, 2, or 3.")
+
+main()
